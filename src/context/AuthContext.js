@@ -49,6 +49,12 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
+  const loginWithGoogle = useCallback(async (idToken) => {
+    const data = await api.signInWithGoogle(idToken);
+    persistSession(data.access_token, data.user);
+    return data;
+  }, []);
+
   const logout = useCallback(() => {
     clearStoredAuth();
     setToken(null);
@@ -90,11 +96,12 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(token && user),
       signup,
       login,
+      loginWithGoogle,
       logout,
       fetchProfile,
       updateProfile,
     }),
-    [user, token, loading, signup, login, logout, fetchProfile, updateProfile]
+    [user, token, loading, signup, login, loginWithGoogle, logout, fetchProfile, updateProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

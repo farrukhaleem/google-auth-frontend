@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthCard from "@/components/AuthCard";
+import AuthDivider from "@/components/AuthDivider";
 import FormField from "@/components/FormField";
+import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { useAuth } from "@/context/AuthContext";
 
 export default function SignupPage() {
@@ -99,6 +101,9 @@ export default function SignupPage() {
             {submitting ? "Creating account..." : "Sign up"}
           </button>
         </form>
+
+        <AuthDivider />
+        <GoogleSignInButton text="signup_with" />
 
         <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
           Already have an account?{" "}

@@ -48,6 +48,10 @@ export function signin(payload) {
   return request("/auth/signin", { method: "POST", body: payload });
 }
 
+export function signInWithGoogle(idToken) {
+  return request("/auth/google", { method: "POST", body: { idToken } });
+}
+
 export function getProfile(token) {
   return request("/users/profile", { token });
 }
